@@ -19,10 +19,53 @@
         "role": {
           "type": "string",
           "default": "USER"
+        },
+        "posts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Post"
+          }
         }
       },
       "required": [
         "email"
+      ]
+    },
+    "Post": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published": {
+          "type": "boolean",
+          "default": false
+        },
+        "author": {
+          "$ref": "#/definitions/User"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "authorId",
+        "updatedAt"
       ]
     }
   },
@@ -30,6 +73,9 @@
   "properties": {
     "user": {
       "$ref": "#/definitions/User"
+    },
+    "post": {
+      "$ref": "#/definitions/Post"
     }
   }
 }
